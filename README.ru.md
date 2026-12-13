@@ -1,13 +1,22 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Редактор раскладок программируемых клавиатур для Linux.</p>
+<p align="center">Редактор раскладок программируемых клавиатур для Linux и Windows.</p>
 
 [English](README.md) · **Русский** · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh.md)
+
+[Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Установщик](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Без установки](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
 ![PKBTool · Русский](docs/ru.png)
 
 ## Быстрый старт
 
-Распакуйте [исходники](https://github.com/greenpandorik/PKBTool/archive/refs/heads/main.zip) и откройте [web/index.html](web/index.html) в браузере. Для редактора клавиатура не нужна.
+**Ubuntu / Debian x64** · Установите пакет и откройте PKBTool через меню приложений или командой `pkbtool gui`.
+
+```sh
+curl -fL https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb -o pkbtool-amd64.deb &&
+sudo apt install ./pkbtool-amd64.deb
+```
+
+**Windows x64** · [PKBTool Setup](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) / [PKBTool Portable](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe). Сборки Windows без цифровой подписи. [SHA256SUMS](https://github.com/greenpandorik/PKBTool/releases/latest/download/SHA256SUMS)
 
 Выберите слой и клавишу. Запишите сочетание или соберите его на экране. Перед применением шаблона можно посмотреть изменения. Сохраните проект в JSON.
 

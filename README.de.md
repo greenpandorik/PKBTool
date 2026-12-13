@@ -1,13 +1,22 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Editor für programmierbare Tastaturen unter Linux.</p>
+<p align="center">Editor für programmierbare Tastaturen unter Linux und Windows.</p>
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · **Deutsch** · [简体中文](README.zh.md)
+
+[Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Installer](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Ohne Installation](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
 ![PKBTool · Deutsch](docs/de.png)
 
 ## Schnellstart
 
-[Quellcode](https://github.com/greenpandorik/PKBTool/archive/refs/heads/main.zip) entpacken und [web/index.html](web/index.html) im Browser öffnen. Eine Tastatur muss nicht angeschlossen sein.
+**Ubuntu / Debian x64** · Paket installieren und PKBTool im Anwendungsmenü öffnen oder starten mit `pkbtool gui`.
+
+```sh
+curl -fL https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb -o pkbtool-amd64.deb &&
+sudo apt install ./pkbtool-amd64.deb
+```
+
+**Windows x64** · [PKBTool Setup](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) / [PKBTool Portable](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe). Die Windows-Dateien sind nicht digital signiert. [SHA256SUMS](https://github.com/greenpandorik/PKBTool/releases/latest/download/SHA256SUMS)
 
 Ebene und Taste auswählen. Kürzel aufnehmen oder am Bildschirm zusammenstellen. Vor dem Anwenden einer Vorlage die Änderungen prüfen. Projekt als JSON speichern.
 

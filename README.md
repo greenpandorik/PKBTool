@@ -1,13 +1,22 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Layout editor for programmable keyboards on Linux.</p>
+<p align="center">Layout editor for programmable keyboards on Linux and Windows.</p>
 
 **English** · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh.md)
+
+[Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Installer](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Portable](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
 ![PKBTool · English](docs/en.png)
 
 ## Quick start
 
-Open [Studio](web/index.html) locally after extracting the [source archive](https://github.com/greenpandorik/PKBTool/archive/refs/heads/main.zip). No keyboard required.
+**Ubuntu / Debian x64** · Install the package and open PKBTool from the app menu or run `pkbtool gui`.
+
+```sh
+curl -fL https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb -o pkbtool-amd64.deb &&
+sudo apt install ./pkbtool-amd64.deb
+```
+
+**Windows x64** · [PKBTool Setup](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) / [PKBTool Portable](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe). Windows builds are unsigned. [SHA256SUMS](https://github.com/greenpandorik/PKBTool/releases/latest/download/SHA256SUMS)
 
 Choose a layer and a key. Record a shortcut or build it on screen. Preview template changes before applying them. Save the project as JSON.
 

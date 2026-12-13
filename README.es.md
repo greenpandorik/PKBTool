@@ -1,13 +1,22 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Editor de teclados programables para Linux.</p>
+<p align="center">Editor de teclados programables para Linux y Windows.</p>
 
 [English](README.md) · [Русский](README.ru.md) · **Español** · [Deutsch](README.de.md) · [简体中文](README.zh.md)
+
+[Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Instalador](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Sin instalación](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
 ![PKBTool · Español](docs/es.png)
 
 ## Inicio rápido
 
-Extrae el [código fuente](https://github.com/greenpandorik/PKBTool/archive/refs/heads/main.zip) y abre [web/index.html](web/index.html) en el navegador. No hace falta conectar un teclado.
+**Ubuntu / Debian x64** · Instala el paquete y abre PKBTool desde el menú o ejecuta `pkbtool gui`.
+
+```sh
+curl -fL https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb -o pkbtool-amd64.deb &&
+sudo apt install ./pkbtool-amd64.deb
+```
+
+**Windows x64** · [PKBTool Setup](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) / [PKBTool Portable](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe). Los archivos de Windows no tienen firma digital. [SHA256SUMS](https://github.com/greenpandorik/PKBTool/releases/latest/download/SHA256SUMS)
 
 Elige una capa y una tecla. Graba un atajo o créalo en pantalla. Revisa los cambios antes de aplicar una plantilla. Guarda el proyecto en JSON.
 
