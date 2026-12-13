@@ -1,0 +1,12 @@
+/target/
+/build/
+*.pkb.json
+*.pkb-layout.json
+!templates/*.pkb-layout.json
+*.bin
+*.dat
+*.dll
+*.exe
+*.log
+.env*
+.DS_Store
