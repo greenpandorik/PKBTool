@@ -1,0 +1,3063 @@
+{
+  "format": "pkbtool-layout/1",
+  "model": "PKB-60",
+  "title": "Основная касса",
+  "layers": [
+    [
+      {
+        "name": "Esc",
+        "color": 2,
+        "type": "combo",
+        "combo": [
+          "Escape"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Поиск",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "F2"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Товар",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "F3"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Цена",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "F4"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Кол-во",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "F5"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Вес",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "F6"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Код",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "F7"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Лоял.",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "F8"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "7",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad7"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "8",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad8"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "9",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad9"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "⌫",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "Backspace"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Чек",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F1"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Копия",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F2"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Отмена",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F3"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Повтор",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F4"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Удалить",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F5"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Штрихкод",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F6"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Марка",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F7"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Бонусы",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F8"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "4",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad4"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "5",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad5"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "6",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad6"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "×",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "NumpadMultiply"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Меню",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F1"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Клиент",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F2"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Купон",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F3"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Баллы",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F4"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Скидка",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "F8"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Сумма",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F6"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Промо",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F7"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Итог",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Shift",
+          "F10"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "1",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad1"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "2",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad2"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "3",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad3"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "−",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "NumpadSubtract"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Смена",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F1"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Отчёт",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F2"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Внести",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F3"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Выдать",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F4"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Возврат",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F5"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Корр.",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F6"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Чек X",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F7"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Чек Z",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Alt",
+          "F8"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "0",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Numpad0"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "00",
+        "color": 1,
+        "type": "macro",
+        "combo": [],
+        "text": "",
+        "steps": [
+          [
+            "Numpad0"
+          ],
+          [
+            "Numpad0"
+          ]
+        ]
+      },
+      {
+        "name": ",",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "NumpadDecimal"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "+",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "NumpadAdd"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Помощь",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F1"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Кассир",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F2"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Ящик",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F3"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Печать",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F4"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "←",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "ArrowLeft"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "↑",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "ArrowUp"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "↓",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "ArrowDown"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "→",
+        "color": 1,
+        "type": "combo",
+        "combo": [
+          "ArrowRight"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Нал.",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F9"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Карта",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F10"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "СБП",
+        "color": 0,
+        "type": "combo",
+        "combo": [
+          "Ctrl",
+          "Shift",
+          "F11"
+        ],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "Ввод",
+        "color": 2,
+        "type": "combo",
+        "combo": [
+          "NumpadEnter"
+        ],
+        "text": "",
+        "steps": []
+      }
+    ],
+    [
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      }
+    ],
+    [
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      }
+    ],
+    [
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      }
+    ],
+    [
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      }
+    ],
+    [
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      },
+      {
+        "name": "",
+        "color": 0,
+        "type": "combo",
+        "combo": [],
+        "text": "",
+        "steps": []
+      }
+    ]
+  ]
+}

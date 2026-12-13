@@ -1,0 +1,12 @@
+[package]
+name = "pkbtool"
+version = "0.3.1"
+edition = "2021"
+license = "MIT"
+description = "Local programmable keyboard layout editor and experimental Linux PKB-60 configuration reader"
+rust-version = "1.74"
+[profile.release]
+strip = true
+lto = true
+opt-level = "s"
+panic = "abort"

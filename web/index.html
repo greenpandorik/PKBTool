@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ru">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>PKBTool · Редактор раскладок</title>
+  <link rel="stylesheet" href="ui.css">
+  <div id="studio">
+    <div class="topline">
+      <div class="wordmark">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect width="32" height="32" rx="8" fill="#202225" />
+          <g fill="#fff">
+            <rect x="6" y="7" width="8.5" height="8" rx="2" />
+            <rect x="6" y="17" width="8.5" height="8" rx="2" />
+            <rect x="17" y="17" width="9" height="8" rx="2" />
+          </g>
+          <rect x="17" y="7" width="9" height="8" rx="2" fill="#2854cc" /></svg
+        >PKBTool
+      </div>
+      <div class="mode">
+        <button class="current">Студия</button
+        ><button id="todevice">Устройство</button>
+      </div>
+      <div class="sp"></div>
+      <label class="locale"><span id="langCode"></span><select id="language" aria-label="Язык"><option value="ru">Русский</option><option value="en">English</option><option value="es">Español</option><option value="de">Deutsch</option><option value="zh">简体中文</option></select></label>
+      <button
+        class="ib"
+        id="edtheme"
+        title="Сменить тему"
+        aria-label="Сменить тему"
+      ></button
+      ><span class="vr"></span>
+      <button id="importer" aria-label="Открыть проект">
+        <i data-s="folder"></i><span>Открыть</span>
+      </button>
+      <button id="exporter" class="ink" aria-label="Сохранить проект">
+        <i data-s="save"></i><span>Сохранить</span>
+      </button>
+      <input
+        hidden
+        id="projectfile"
+        type="file"
+        accept=".json,application/json"
+      />
+    </div>
+    <div class="work">
+      <section class="desk">
+        <div class="deskbar">
+          <button id="projectname" title="Название проекта">
+            <span id="pname"></span><i data-s="pencil"></i>
+          </button>
+          <div class="sp"></div>
+          <button id="templates">
+            <i data-s="layers"></i>Шаблоны<i data-s="down"></i></button
+          ><span class="vr"></span>
+          <button
+            id="undo"
+            class="ib"
+            title="Отменить (Ctrl+Z)"
+            aria-label="Отменить"
+          >
+            <i data-s="undo"></i></button
+          ><button
+            class="ib"
+            id="redo"
+            title="Повторить (Ctrl+Shift+Z)"
+            aria-label="Повторить"
+          >
+            <i data-s="redo"></i>
+          </button>
+        </div>
+        <div class="stage">
+          <div class="assembly">
+            <div class="layerbar">
+              <span>Слой</span>
+              <div id="banks"></div>
+              <div class="sp"></div>
+              <button
+                id="bankcopy"
+                title="Скопировать слой"
+                aria-label="Скопировать слой"
+              >
+                <i data-s="copy"></i><span>Копировать слой</span>
+              </button>
+            </div>
+            <div id="parts"></div><div class="frame">
+              <div class="rail">
+                <strong>PKB-60</strong>
+                <div class="slit"></div>
+                <div class="leds"><b></b><b></b><b></b></div>
+                <div class="lock"><div id="rotor"></div></div>
+              </div>
+              <div id="board" aria-label="Клавиатура PKB-60"></div>
+            </div>
+            <div class="beneath">
+              <span id="used"></span>
+              <div class="sp"></div>
+              <button id="legend">
+                <i data-s="eye"></i><span>Показать сочетания</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="baseln">
+          <div class="note">
+            <i data-s="mouse"></i
+            ><span id="note"
+              >Перетащите клавишу, чтобы поменять назначения местами</span
+            >
+          </div>
+          <div class="sp"></div>
+          <button id="tips"><i data-s="help"></i>Справка</button>
+        </div>
+      </section>
+      <aside class="panel">
+        <div class="row headrow">
+          <strong id="address"></strong>
+          <div class="sp"></div>
+          <button
+            class="ib"
+            id="copykey"
+            aria-label="Копировать клавишу"
+            title="Копировать назначение (Ctrl+C)"
+          >
+            <i data-s="copy"></i>
+          </button>
+          <button
+            class="ib"
+            id="pastekey"
+            aria-label="Вставить назначение"
+            title="Вставить назначение (Ctrl+V)"
+          >
+            <i data-s="paste"></i>
+          </button>
+          <button
+            class="ib"
+            id="clear"
+            aria-label="Очистить клавишу"
+            title="Очистить клавишу"
+          >
+            <i data-s="trash"></i>
+          </button>
+        </div>
+        <div class="field">
+          <div class="lab">Действие</div>
+          <div class="toggle" id="actions">
+            <button data-act="combo">Сочетание</button
+            ><button data-act="text">Текст</button
+            ><button data-act="macro">Макрос</button>
+          </div>
+        </div>
+        <div id="comboarea">
+          <div class="pair"><div><label>Сейчас</label><div id="comboout"></div></div><div><label>Новое назначение</label><div aria-live="polite" id="pending"></div></div></div>
+          <div id="clash" hidden></div>
+          <button class="ink full" id="record">
+            <i data-s="rec"></i><span>Записать</span>
+          </button>
+          <div class="picker"><div id="mods"></div><select id="group" aria-label="Группа клавиш"></select><div id="pad"></div><button class="full ink" id="apply">Назначить</button></div><button class="full" id="manual">
+            <i data-s="keys"></i>Выбрать вручную
+          </button>
+        </div>
+        <div id="textarea" hidden>
+          <textarea
+            maxlength="160"
+            id="phrase"
+            placeholder="Текст для ввода"
+            aria-label="Текст для ввода"
+          ></textarea>
+          <div class="hint">Текст сохраняется в проекте с учётом регистра.</div>
+        </div>
+        <div id="macroarea" hidden>
+          <div id="steps"></div>
+          <button class="ink full" id="append">
+            <i data-s="plus"></i>Добавить сочетание</button
+          ><button id="delay" class="full">Пауза 0,5 с</button>
+        </div>
+        <div class="sp"></div>
+        <details><summary>Подпись и цвет</summary><div class="field">
+          <label for="caption">Надпись на клавише</label
+          ><input id="caption" maxlength="22" placeholder="Например, Возврат" />
+        </div>
+        <div class="field">
+          <div class="lab">Цвет клавиши</div>
+          <div class="row" id="swatches"></div>
+        </div>
+        </details><div class="statusline">
+          <i data-s="file"></i>
+          <div>
+            <strong id="state">Пример раскладки</strong>
+            <div>PKB-60 · Без записи на устройство</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <dialog id="edbox" aria-labelledby="boxtitle">
+    <div class="row">
+      <strong id="boxtitle"></strong>
+      <div class="sp"></div>
+      <button class="ib" id="closebox" aria-label="Закрыть">
+        <i data-s="close"></i>
+      </button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+  <main hidden>
+    <header class="bar">
+      <div class="brand"><i data-icon="keys"></i>PKBTool</div>
+      <span class="sep"></span>
+      <button
+        id="open"
+        title="Открыть снимок JSON"
+        aria-label="Открыть снимок JSON"
+      >
+        <i data-icon="folder"></i><span class="word">Открыть</span>
+      </button>
+      <input hidden id="file" type="file" accept=".json,application/json" />
+      <button
+        id="save"
+        disabled
+        title="Сохранить JSON"
+        aria-label="Сохранить JSON"
+      >
+        <i data-icon="save"></i><span class="word">Сохранить</span>
+      </button>
+      <button
+        id="csv"
+        disabled
+        title="Экспорт таблицы в CSV"
+        aria-label="Экспорт CSV"
+      >
+        <i data-icon="table"></i><span class="optional">CSV</span>
+      </button>
+      <div class="grow"></div>
+      <span id="demo" hidden>Демонстрация</span>
+      <button
+        id="theme"
+        class="icon"
+        title="Сменить тему"
+        aria-label="Сменить тему"
+      >
+        <i data-icon="moon"></i>
+      </button>
+      <button id="help" class="icon" title="Справка" aria-label="Справка">
+        <i data-icon="help"></i>
+      </button>
+      <button
+        id="exit"
+        class="icon"
+        title="Остановить PKBTool"
+        aria-label="Остановить PKBTool"
+        hidden
+      >
+        <i data-icon="exit"></i>
+      </button>
+    </header>
+    <section class="tools">
+      <label for="devices">Клавиатура</label
+      ><select id="devices" aria-label="Клавиатура"></select>
+      <button
+        class="icon"
+        title="Обновить список"
+        id="refresh"
+        aria-label="Обновить список"
+      >
+        <i data-icon="refresh"></i>
+      </button>
+      <div class="grow"></div>
+      <button class="primary" id="read" disabled>
+        <i data-icon="read"></i><span id="readText">Считать</span>
+      </button>
+    </section>
+    <div id="notice" role="alert" hidden></div>
+    <nav class="tablist">
+      <button aria-pressed="true" data-tab="keys">Клавиши</button
+      ><button aria-pressed="false" data-tab="settings">Параметры</button
+      ><button aria-pressed="false" data-tab="diff">Сравнение</button
+      ><button aria-pressed="false" data-tab="log">Журнал</button>
+      <div class="grow"></div>
+      <span id="context"></span>
+    </nav>
+    <section id="filters" hidden>
+      <label class="search"
+        ><i data-icon="search"></i
+        ><input
+          id="query"
+          type="search"
+          placeholder="ID или HEX"
+          aria-label="Найти по ID или HEX"
+      /></label>
+      <label><input id="nonempty" type="checkbox" />Скрыть пустые</label>
+      <div class="grow"></div>
+      <span id="totals"></span>
+    </section>
+    <section class="tools" id="compare" hidden>
+      <button id="comparebtn">Выбрать второй снимок…</button
+      ><input
+        id="second"
+        type="file"
+        accept=".json,application/json"
+        hidden
+      /><span id="othername"></span>
+    </section>
+    <div id="view" tabindex="0"></div>
+    <section id="detail" hidden>
+      <strong id="active"></strong><span id="raw" class="mono"></span
+      ><button
+        id="copy"
+        aria-label="Копировать HEX"
+        title="Копировать HEX"
+        class="icon"
+      >
+        <i data-icon="copy"></i>
+      </button>
+    </section>
+    <footer>
+      <span id="message" role="status"></span
+      ><span class="onlywide">0483:5017</span
+      ><span class="status"><i data-icon="lock"></i> Только чтение</span>
+    </footer>
+  </main>
+  <dialog id="dialog">
+    <h2 id="heading"></h2>
+    <p id="description"></p>
+    <div class="btn">
+      <div class="grow"></div>
+      <button id="cancel">Отмена</button
+      ><button id="confirm" class="primary">Понятно</button>
+    </div>
+  </dialog>
+  <script src="i18n.js"></script>
+  <script src="en.js"></script>
+  <script src="es.js"></script>
+  <script src="de.js"></script>
+  <script src="zh.js"></script>
+  <script src="device.js"></script>
+<script src="editor.js"></script>
+</html>
