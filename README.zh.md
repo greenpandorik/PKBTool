@@ -1,7 +1,9 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">适用于 Linux 和 Windows 的可编程键盘布局编辑器。</p>
+<p align="center">适用于 Linux 和 Windows 的 PKB-60 可编程收银键盘开源布局编辑器。</p>
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · **简体中文**
+
+无需连接 POS 键盘即可在 PKBTool 中为六个图层设置快捷键、文本和宏，并与团队共享 JSON 模板。
 
 [Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · 安装程序](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · 便携版](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
@@ -29,6 +31,12 @@ sudo apt install ./pkbtool-amd64.deb
 | PKB-60 · 5 × 12 | 6 | `0483:5017` |
 
 读取配置功能仍处于实验阶段，尚未经过实机验证。暂不支持写入配置或更新固件。
+
+### 可以通过 USB 对 PKB-60 进行编程吗？
+
+保存项目不会更改实体键盘上的按键功能。实验性 USB HID 读取功能会生成独立的配置快照，可用于比较配置或导出 CSV。
+
+[PKB-60 英文指南](docs/pkb-60.md)
 
 ## 在 Linux 上构建
 

@@ -1,7 +1,9 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Редактор раскладок программируемых клавиатур для Linux и Windows.</p>
+<p align="center">Редактор раскладок программируемой кассовой клавиатуры PKB-60 для Linux и Windows.</p>
 
 [English](README.md) · **Русский** · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh.md)
+
+В PKBTool можно подготовить раскладку для кассы без подключения клавиатуры. Назначьте сочетания клавиш, текст и макросы на шести слоях и передайте шаблон JSON коллегам.
 
 [Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Установщик](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Без установки](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
@@ -29,6 +31,12 @@ sudo apt install ./pkbtool-amd64.deb
 | PKB-60 · 5 × 12 | 6 | `0483:5017` |
 
 Чтение настроек экспериментальное. Проверка на оборудовании ещё впереди. Запись настроек и обновление прошивки недоступны.
+
+### Можно ли запрограммировать PKB-60 через USB?
+
+Редактор сохраняет проект на компьютере. Назначения на самой клавиатуре остаются прежними. Экспериментальное чтение через USB HID создаёт отдельный снимок конфигурации для сравнения или экспорта в CSV.
+
+[Настройка PKB-60 в Ubuntu и Windows](docs/guide.ru.md) · [Предложить другую модель](https://github.com/greenpandorik/PKBTool/issues/new?template=device.yml)
 
 ## Сборка в Linux
 

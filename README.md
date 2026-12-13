@@ -1,7 +1,9 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Layout editor for programmable keyboards on Linux and Windows.</p>
+<p align="center">Open-source POS keyboard layout editor for the PKB-60 on Linux and Windows.</p>
 
 **English** · [Русский](README.ru.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [简体中文](README.zh.md)
+
+Use PKBTool to plan a programmable cash register keyboard layout offline. Assign shortcuts, text and macros across six layers, then share a JSON template with another checkout team.
 
 [Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Installer](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Portable](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
@@ -29,6 +31,12 @@ Use the language menu in the top bar. Project labels and macros stay unchanged.
 | PKB-60 · 5 × 12 | 6 | `0483:5017` |
 
 Experimental configuration reading. Not yet tested on hardware. No device writes or firmware updates.
+
+### Can I program a PKB-60 over USB?
+
+You can edit layouts offline. Saving a project does not remap the physical keyboard. The experimental USB HID reader creates a separate configuration snapshot for comparison or CSV export.
+
+[PKB-60 setup and troubleshooting](docs/pkb-60.md) · [Request another model](https://github.com/greenpandorik/PKBTool/issues/new?template=device.yml)
 
 ## Build on Linux
 

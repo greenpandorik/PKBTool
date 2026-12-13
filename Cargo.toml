@@ -3,8 +3,11 @@ name = "pkbtool"
 version = "0.3.2"
 edition = "2021"
 license = "MIT"
-description = "Local programmable keyboard layout editor and experimental PKB-60 configuration reader"
+description = "Offline POS keyboard layout editor for the PKB-60 on Linux and Windows"
 rust-version = "1.74"
+repository = "https://github.com/greenpandorik/PKBTool"
+readme = "README.md"
+keywords = ["pos", "pkb-60", "keyboard", "usb-hid", "keymap"]
 [profile.release]
 strip = true
 lto = true

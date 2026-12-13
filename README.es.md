@@ -1,7 +1,9 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Editor de teclados programables para Linux y Windows.</p>
+<p align="center">Editor de código abierto para el teclado programable de punto de venta PKB-60 en Linux y Windows.</p>
 
 [English](README.md) · [Русский](README.ru.md) · **Español** · [Deutsch](README.de.md) · [简体中文](README.zh.md)
+
+Prepara la distribución del teclado de caja sin conectarlo. Asigna atajos, texto y macros en seis capas y comparte la plantilla JSON con tu equipo.
 
 [Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Instalador](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Sin instalación](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
@@ -29,6 +31,12 @@ Cambia el idioma en la barra superior. Se conservan las etiquetas y macros del p
 | PKB-60 · 5 × 12 | 6 | `0483:5017` |
 
 Lectura de configuración experimental, pendiente de pruebas físicas. No se puede escribir en el dispositivo ni actualizar el firmware.
+
+### ¿Puedo programar el PKB-60 por USB?
+
+Guardar el proyecto no modifica el teclado físico. La lectura experimental por USB HID genera una captura independiente para comparar configuraciones o exportar datos a CSV.
+
+[Guía del PKB-60 en inglés](docs/pkb-60.md)
 
 ## Compilación en Linux
 

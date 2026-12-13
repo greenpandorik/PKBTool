@@ -1,7 +1,9 @@
 <h1 align="center"><img src="docs/logo.svg" width="38" alt=""> PKBTool</h1>
-<p align="center">Editor für programmierbare Tastaturen unter Linux und Windows.</p>
+<p align="center">Open-Source-Editor für die programmierbare Kassentastatur PKB-60 unter Linux und Windows.</p>
 
 [English](README.md) · [Русский](README.ru.md) · [Español](README.es.md) · **Deutsch** · [简体中文](README.zh.md)
+
+Mit PKBTool lassen sich Tastenkürzel, Texte und Makros auf sechs Ebenen offline planen. Die JSON-Vorlage kann im Team weitergegeben werden.
 
 [Ubuntu / Debian x64 (.deb)](https://github.com/greenpandorik/PKBTool/releases/latest/download/pkbtool-amd64.deb) · [Windows x64 · Installer](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Setup-x64.exe) · [Windows x64 · Ohne Installation](https://github.com/greenpandorik/PKBTool/releases/latest/download/PKBTool-Portable-x64.exe)
 
@@ -29,6 +31,12 @@ Die Sprache lässt sich oben ändern. Beschriftungen und Makros bleiben erhalten
 | PKB-60 · 5 × 12 | 6 | `0483:5017` |
 
 Konfiguration experimentell auslesbar. Der Hardwaretest steht noch aus. Schreiben und Firmware-Updates sind deaktiviert.
+
+### Kann ich die PKB-60 über USB programmieren?
+
+Das Speichern eines Projekts ändert die physische Tastatur nicht. Die experimentelle USB-HID-Lesefunktion erstellt einen separaten Konfigurationsstand zum Vergleichen oder für den CSV-Export.
+
+[PKB-60-Anleitung auf Englisch](docs/pkb-60.md)
 
 ## Unter Linux bauen
 

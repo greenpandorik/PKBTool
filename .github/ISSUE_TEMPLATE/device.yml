@@ -1,0 +1,29 @@
+name: Keyboard support request
+description: Suggest a programmable POS keyboard or a new hardware revision.
+title: "[Device] "
+body:
+  - type: markdown
+    attributes:
+      value: "Only share public hardware specifications. Omit serial numbers, store identifiers, card data, device dumps, firmware and vendor utilities."
+  - type: input
+    id: model
+    attributes:
+      label: Manufacturer, model and revision
+    validations:
+      required: true
+  - type: input
+    id: usb
+    attributes:
+      label: USB vendor and product IDs (VID:PID)
+      placeholder: "0483:5017"
+  - type: input
+    id: layout
+    attributes:
+      label: Rows, columns and layers
+  - type: textarea
+    id: task
+    attributes:
+      label: Operating system and intended use
+      description: Which task would you like to perform with this keyboard?
+    validations:
+      required: true
