@@ -24,6 +24,9 @@ pub struct Device {
     pub status: String,
     pub ok: bool,
 }
+pub fn device_path(name: &str) -> String {
+    format!("/dev/{name}")
+}
 pub fn node(s: &str) -> bool {
     s.strip_prefix("hidraw")
         .is_some_and(|x| !x.is_empty() && x.bytes().all(|c| c.is_ascii_digit()))

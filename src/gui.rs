@@ -2,10 +2,8 @@
 //! Only fixed operations on a freshly enumerated hidraw device are available.
 use crate::{hex, hid, Res};
 use std::{
-    fs::File,
     io::{Read, Write},
     net::{TcpListener, TcpStream},
-    process::Command,
     sync::{
         atomic::{AtomicBool, AtomicUsize, Ordering},
         Arc,
@@ -54,7 +52,7 @@ fn api(path: &str, state: &State) -> Res<String> {
             }
             state.count.store(0, Ordering::Relaxed);
             let result = (|| {
-                let dev = hid::choose(&hid::scan()?, Some(&format!("/dev/{name}")))?;
+                let dev = hid::choose(&hid::scan()?, Some(&hid::device_path(name)))?;
                 let mut port = hid::Hid::open(&dev)?;
                 crate::read_config(&dev, &mut port, |n| state.count.store(n, Ordering::Relaxed))
                     .map(|d| d.json())
@@ -117,17 +115,23 @@ fn handle(mut stream: TcpStream, key: &str, host: &str, state: &State) {
     }
 }
 pub fn serve() -> Res<()> {
-    extern "C" {
-        fn geteuid() -> u32;
-    }
-    // No browser or HTTP service as root.
-    if unsafe { geteuid() } == 0 {
-        return Err("Запускайте GUI обычным пользователем, без sudo.".into());
-    }
     let mut bytes = [0; 24];
-    File::open("/dev/urandom")
-        .and_then(|mut f| f.read_exact(&mut bytes))
-        .map_err(|e| e.to_string())?;
+    #[cfg(unix)]
+    {
+        extern "C" {
+            fn geteuid() -> u32;
+        }
+        // No browser or HTTP service as root.
+        if unsafe { geteuid() } == 0 {
+            return Err("Запускайте GUI обычным пользователем, без sudo.".into());
+        }
+
+        std::fs::File::open("/dev/urandom")
+            .and_then(|mut f| f.read_exact(&mut bytes))
+            .map_err(|e| e.to_string())?;
+    }
+    #[cfg(windows)]
+    hid::random(&mut bytes)?;
     let key = hex(&bytes);
     let listener = TcpListener::bind("127.0.0.1:0").map_err(|e| e.to_string())?;
     let host = listener
@@ -137,10 +141,15 @@ pub fn serve() -> Res<()> {
     let url = format!("http://{host}/#{key}");
     println!("Откройте в браузере на этой машине: {url}\nДля остановки нажмите Ctrl+C.");
     let _ = std::io::stdout().flush();
+    #[cfg(unix)]
     if std::env::var_os("PKB_NO_OPEN").is_none()
         && (std::env::var_os("DISPLAY").is_some() || std::env::var_os("WAYLAND_DISPLAY").is_some())
     {
-        let _ = Command::new("xdg-open").arg(&url).spawn();
+        let _ = std::process::Command::new("xdg-open").arg(&url).spawn();
+    }
+    #[cfg(windows)]
+    if std::env::var_os("PKB_NO_OPEN").is_none() {
+        hid::launch(&url)?;
     }
     let state = Arc::new(State::default());
     listener.set_nonblocking(true).map_err(|e| e.to_string())?;

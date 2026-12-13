@@ -1,18 +1,85 @@
-name: Linux
+name: Build and package
 on: [push, pull_request]
 permissions:
   contents: read
 jobs:
-  test:
-    runs-on: ubuntu-latest
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - run: rustup target add x86_64-unknown-linux-musl
       - run: cargo fmt --check
       - run: cargo test --locked
       - run: cargo build --locked --release --target x86_64-unknown-linux-musl
+      - name: Install, start and remove the Debian package
+        run: |
+          sh packaging/deb.sh
+          sudo dpkg -i dist/pkbtool-amd64.deb
+          pkbtool models
+          python3 tests/launch.py /usr/bin/pkbtool
+          test -f /usr/share/applications/pkbtool.desktop
+          sudo dpkg -r pkbtool
+          test ! -f /usr/bin/pkbtool
       - uses: actions/upload-artifact@v4
         with:
-          name: pkbtool-linux-x86_64
-          path: target/x86_64-unknown-linux-musl/release/pkbtool
+          name: linux
+          path: dist/*.deb
           if-no-files-found: error
+  windows:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo test --locked
+      - run: cargo build --release --locked
+      - name: Build installer and test both editions
+        shell: pwsh
+        run: |
+          $version = (Get-Content Cargo.toml | Select-String '^version = "([^"]+)"').Matches.Groups[1].Value
+          $compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $compiler)) { choco install innosetup -y --no-progress }
+          New-Item -ItemType Directory -Path dist -Force
+          Copy-Item target/release/pkbtool.exe dist/PKBTool-Portable-x64.exe
+          & $compiler "/DVersion=$version" packaging/windows.iss
+          if ($LASTEXITCODE) {throw "Installer build failed"}
+          python tests/launch.py dist/PKBTool-Portable-x64.exe
+          if ($LASTEXITCODE) {throw "Portable launch failed"}
+          $dir = Join-Path $env:RUNNER_TEMP PKBTool
+          $p = Start-Process dist/PKBTool-Setup-x64.exe -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /DIR=`"$dir`"" -Wait -PassThru
+          if ($p.ExitCode) {throw "Installation failed"}
+          python tests/launch.py "$dir\pkbtool.exe"
+          if ($LASTEXITCODE) {throw "Installed launch failed"}
+          $p = Start-Process "$dir\unins000.exe" -ArgumentList "/VERYSILENT /NORESTART" -PassThru -Wait
+          if ($p.ExitCode -or (Test-Path "$dir\pkbtool.exe")) {throw "Removal failed"}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*.exe
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Release v')
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml)
+          test "$(git log -1 --format=%s)" = "Release v$version"
+          cd dist
+          sha256sum pkbtool-amd64.deb PKBTool-Setup-x64.exe PKBTool-Portable-x64.exe > SHA256SUMS
+          gh release create "v$version" --target "$GITHUB_SHA" --title "PKBTool $version" --notes-file ../packaging/release.md --latest *.deb *.exe SHA256SUMS
+          gh release view "v$version" --json url,assets --jq '.url, .assets[].name'
+          for f in *.deb *.exe SHA256SUMS; do
+            gh release download "v$version" -p "$f" -D verify
+          done
+          cd verify && sha256sum -c SHA256SUMS

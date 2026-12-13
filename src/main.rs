@@ -1,4 +1,8 @@
 mod gui;
+#[cfg(target_os = "linux")]
+mod hid;
+#[cfg(windows)]
+#[path = "windows.rs"]
 mod hid;
 mod models;
 mod protocol;
@@ -6,7 +10,6 @@ use std::{
     env,
     fs::{self, OpenOptions},
     io::Write,
-    os::unix::fs::OpenOptionsExt,
     path::Path,
     time::{SystemTime, UNIX_EPOCH},
 };
@@ -27,10 +30,15 @@ fn now() -> u64 {
 }
 fn save(dest: &Path, bytes: &[u8]) -> Res<()> {
     let temp = dest.with_file_name(format!(".pkb-{}-{}.tmp", std::process::id(), now()));
-    let mut f = OpenOptions::new()
+    let mut opts = OpenOptions::new();
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::OpenOptionsExt;
+        opts.mode(0o600);
+    }
+    let mut f = opts
         .create_new(true)
         .write(true)
-        .mode(0o600)
         .open(&temp)
         .map_err(|e| format!("{}: {e}", temp.display()))?;
     let result = f
@@ -52,7 +60,10 @@ fn read_config(
 fn run() -> Res<()> {
     let mut args = env::args().skip(1);
     let cmd = args.next().unwrap_or_else(|| {
-        if env::var_os("DISPLAY").is_some() || env::var_os("WAYLAND_DISPLAY").is_some() {
+        if cfg!(windows)
+            || env::var_os("DISPLAY").is_some()
+            || env::var_os("WAYLAND_DISPLAY").is_some()
+        {
             "gui".into()
         } else {
             "help".into()
@@ -68,14 +79,16 @@ fn run() -> Res<()> {
             }
         }
         "help" | "--help" | "-h" => println!(
-            "PKBTool 0.3.1 · Linux x86_64 · экспериментальное чтение конфигурации PKB-60
+            "PKBTool {} · {} x86_64 · экспериментальное чтение конфигурации PKB-60
   pkbtool models               Поддерживаемые модели
   pkbtool list                 Показать интерфейсы 0483:5017
   pkbtool inspect              Показать также HID-дескриптор
-  pkbtool read [--device /dev/hidrawN] [--output copy.pkb.json]
+  pkbtool read [--device ID] [--output copy.pkb.json]
   pkbtool gui                  Локальный интерфейс в браузере
 Только для стенда. Во время чтения не нажимайте клавиши и не проводите карты.
-Данные сохраняются в собственном формате JSON. Запись настроек недоступна."
+Данные сохраняются в собственном формате JSON. Запись настроек недоступна.",
+            env!("CARGO_PKG_VERSION"),
+            env::consts::OS
         ),
         "list" | "inspect" if args.len() == 0 => {
             let ds = hid::scan()?;
@@ -143,11 +156,13 @@ mod tests {
     #[test]
     fn no_overwrite() {
         use super::*;
+        #[cfg(unix)]
         use std::os::unix::fs::PermissionsExt;
         let path = env::temp_dir().join(format!("pkb-{}-{}.json", std::process::id(), now()));
         save(&path, b"first").unwrap();
         assert!(save(&path, b"second").is_err());
         assert_eq!(fs::read(&path).unwrap(), b"first");
+        #[cfg(unix)]
         assert_eq!(fs::metadata(&path).unwrap().permissions().mode() & 0o077, 0);
         fs::remove_file(path).unwrap();
     }

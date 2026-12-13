@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PKBTool
+Comment=Edit programmable keyboard layouts
+Comment[ru]=Редактор раскладок программируемых клавиатур
+Exec=/usr/bin/pkbtool gui
+Icon=pkbtool
+Terminal=false
+Categories=Utility;
+StartupNotify=false
