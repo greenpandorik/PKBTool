@@ -50,6 +50,11 @@ for (const mode of ["zero", "one", "packed"]) {
     if (key >= 0)
       keys.push({ id: key, layer: l, hex: Buffer.from(codes).toString("hex") });
   }
+  if (mode !== "packed") {
+    assert.equal(dat.mapping({ keys }), mode);
+    assert.equal(dat.compare(ref, { keys }).diffs.length, 0);
+    assert.equal(dat.mapping({ keys: [keys[1], ...keys.slice(1)] }), "zero");
+  }
   const match = dat.compare(ref, { keys }, mode);
   assert.equal(match.checked, keys.length);
   assert.equal(match.missing, 504 - keys.length);

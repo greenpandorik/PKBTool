@@ -1,4 +1,5 @@
 //! USBKBPCSuit V1.3, read path. No configuration-write command is exposed.
+pub mod check;
 use crate::{hex, Res};
 use std::{
     collections::BTreeMap,
@@ -92,6 +93,19 @@ impl Dump {
     }
     pub fn count(&self) -> usize {
         self.keys.len()
+    }
+    pub fn grid(&self) -> Option<(u8, u8)> {
+        let base = self.keys.keys().next()?.0;
+        if base > 1 {
+            return None;
+        }
+        [60u8, 84]
+            .into_iter()
+            .find(|&n| {
+                self.count() == n as usize * 6
+                    && (base..base + n).all(|k| (1..=6).all(|l| self.keys.contains_key(&(k, l))))
+            })
+            .map(|n| (n, base))
     }
     pub fn shape(&self) -> &str {
         if self.keyboard.len() > 1 || self.reader.len() > 1 {

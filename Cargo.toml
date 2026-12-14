@@ -1,6 +1,6 @@
 [package]
 name = "pkbtool"
-version = "0.3.4"
+version = "0.3.5"
 edition = "2021"
 license = "MIT"
 description = "Offline POS keyboard layout editor for the PKB-60 on Linux and Windows"

@@ -85,6 +85,7 @@ fn run() -> Res<()> {
   pkbtool list                 Показать интерфейсы 0483:5017
   pkbtool inspect              Показать также HID-дескриптор
   pkbtool read [--device ID] [--output copy.pkb.json]
+  pkbtool check copy.pkb.json [reference.DAT]   Проверить файл без USB
   pkbtool gui                  Локальный интерфейс в браузере
 Только для стенда. Во время чтения не нажимайте клавиши и не проводите карты.
 Данные сохраняются в собственном формате JSON. Запись настроек недоступна.",
@@ -94,6 +95,9 @@ fn run() -> Res<()> {
         "list" | "inspect" if args.len() == 0 => {
             let ds = hid::scan()?;
             print!("{}", hid::listing(&ds, cmd == "inspect"));
+        }
+        "check" if (1..=2).contains(&args.len()) => {
+            protocol::check::check(&args.next().unwrap(), args.next())?
         }
         "gui" if args.len() == 0 => gui::serve()?,
         "read" => {
@@ -132,6 +136,9 @@ fn run() -> Res<()> {
             })?;
             drop(port);
             println!("{}", d.summary());
+            if let Some((n, base)) = d.grid() {
+                println!("F0 OK · {n} × 6 · первый ID {base}");
+            }
             let backup = backup::capture(&d);
             if let Ok(path) = &backup {
                 println!("Backup: {}", path.display());
@@ -147,7 +154,7 @@ fn run() -> Res<()> {
             );
             if !matches!(d.shape(), "60x6" | "84x6") {
                 return Err(if d.shape() == "multiple-settings" {
-                    "Получены разные блоки F4 или F9. Все ответы сохранены для диагностики. Резервная копия не подтверждена.".into()
+                    "Несколько вариантов настроек. Снимок сохранён для диагностики. Резервная копия не подтверждена.".into()
                 } else {
                     "Снимок сохранён для диагностики, полнота не подтверждена.".into()
                 });

@@ -180,7 +180,17 @@ const Dat = (() => {
   }
   // Comparison is conditional on explicit protocol assumptions, not a
   // conversion of device settings. Never substitute empty for absent records.
-  function compare(reference, other, mode) {
+  function mapping(other) {
+    if (other.rows || other.keys.length !== 504) return "zero";
+    const pairs = new Set();
+    for (const { id, layer } of other.keys) {
+      if (!Number.isInteger(id) || id < 1 || id > 84 ||
+          !Number.isInteger(layer) || layer < 1 || layer > 6) return "zero";
+      pairs.add(index(id, layer));
+    }
+    return pairs.size === 504 ? "one" : "zero";
+  }
+  function compare(reference, other, mode = mapping(other)) {
     const diffs = [];
     let checked = 0,
       missing = 0;
@@ -218,6 +228,7 @@ const Dat = (() => {
     raw,
     exportFile,
     compare,
+    mapping,
     encodeKey,
     decodeKey,
   };

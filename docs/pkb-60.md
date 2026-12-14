@@ -33,7 +33,7 @@ The expected USB IDs are VID `0483` and PID `5017`. The ID alone does not establ
 
 ## What does Read do?
 
-**Device → Read** requests a configuration snapshot. This experimental exchange has not yet been verified on physical hardware. Do not press keys, swipe cards or unplug the device during the operation. Keep snapshots private.
+**Device → Read** requests a configuration snapshot. One physical device returned 504 unique records, one F4, three different F9 reports and F6. The meaning of the separate F9 reports remains unverified. Do not press keys, swipe cards or unplug the device during the operation. Keep snapshots private.
 
 | File | Purpose |
 | --- | --- |
@@ -47,10 +47,14 @@ Open an ASCII HomeCare V0.4 DAT in Studio. The supported variant has 84 IDs per 
 
 Compare uses the unedited DAT as the reference and checks key assignments only. Select another DAT, a saved snapshot or the current device read. Select a difference to locate its layer and key. Records outside the grid are listed separately. Missing records never count as matches.
 
-Snapshot comparison assumes F0 payload bytes are DAT codes. The default mapping adds one to the F0 ID. Alternative mappings use equal IDs or row-major positions 0–59. Neither the mapping nor the encoding has been verified on hardware. Do not treat this comparison as device validation.
+Snapshot comparison assumes F0 payload bytes are DAT codes. For exactly 84 IDs numbered 1–84 across layers 1–6 the editor matches equal IDs by default. Otherwise it adds one to the F0 ID. Alternative mappings use equal IDs or row-major positions 0–59. Neither the mapping nor the encoding has been verified on hardware. Do not treat this comparison as device validation.
 
 Complete USB reads are backed up automatically under `~/.local/share/pkbtool/backups/` on Linux or `%LOCALAPPDATA%/PKBTool/backups/` on Windows. Saved bytes are read back and verified. Backups remain local until manually removed. Incomplete captures do not qualify as backups. Restore and device writing are unavailable.
 
 Different F4 or F9 replies produce a diagnostic `multiple-settings` snapshot after F6. The arrays `keyboard_variants` and `reader_variants` retain distinct values in first-seen order. A corresponding scalar field is null unless exactly one value exists. The original reports retain all repetitions. Conflicting F0 assignments still abort the session.
 
 [Request support for another keyboard](https://github.com/greenpandorik/PKBTool/issues/new?template=device.yml)
+
+## Offline check
+
+Use `pkbtool check copy.pkb.json [reference.dat]` with the original, unformatted CLI output from 0.3.4 or 0.3.5. Replay checks canonical serialization against the reports. Optional comparison covers only the key section of HomeCare V0.4. Differences return a nonzero exit code. This check does not verify authenticity, certify a backup or contact a device.

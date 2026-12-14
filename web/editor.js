@@ -999,7 +999,7 @@
       body.append(E("p", "", err.message));
     }
   });
-  function compareTo(other, label, mode = "zero") {
+  function compareTo(other, label, mode = Dat.mapping(other)) {
     try {
       const result = Dat.compare(Dat.parse(p.dat), other, mode);
       const changed = result.diffs.filter((d) => d.actual !== null);

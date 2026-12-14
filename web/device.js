@@ -573,7 +573,8 @@ function load(data, name, changed) {
   sourceName = name;
   source = (snap.demo ? tr("Пример · ") : "") + name;
   dirty = changed;
-  const counts = " · F4 ×" + snap.keyboard_variants.length + " · F9 ×" + snap.reader_variants.length;
+  const gridInfo = snap.keys.length === 504 && snap.keys.every(k => k.id >= 1 && k.id <= 84 && k.layer >= 1) ? " · F0 84 × 6 (ID 1–84)" : "";
+  const counts = gridInfo + " · F4 ×" + snap.keyboard_variants.length + " · F9 ×" + snap.reader_variants.length;
   notice(
     ["60x6", "84x6"].includes(snap.shape)
       ? ""

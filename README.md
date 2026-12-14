@@ -32,7 +32,7 @@ Open a **HomeCare V0.4 DAT** in Studio to edit key assignments. Export a new DAT
 | --- | --- | --- |
 | PKB-60 · 5 × 12 | 6 | `0483:5017` |
 
-Experimental configuration reading. Not yet tested on hardware. No device writes or firmware updates.
+Experimental configuration reading. One device returned 504 assignments and F6. Check a CLI snapshot offline with `pkbtool check copy.pkb.json` or add a reference DAT as the second argument. No device writes or firmware updates.
 
 ### Can I program a PKB-60 over USB?
 
