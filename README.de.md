@@ -24,6 +24,8 @@ Ebene und Taste auswählen. Kürzel aufnehmen oder am Bildschirm zusammenstellen
 
 Die Sprache lässt sich oben ändern. Beschriftungen und Makros bleiben erhalten.
 
+Eine **HomeCare-V0.4-DAT** in Studio öffnen, bearbeiten und als Kopie exportieren. Das Original mit einer DAT-Datei oder einem Gerätestand vergleichen. [Einschränkungen](docs/pkb-60.md#dat-files).
+
 ## Geräteunterstützung
 
 | Tasten | Ebenen | USB ID |

@@ -32,7 +32,7 @@
         aria-label="Сменить тему"
       ></button
       ><span class="vr"></span>
-      <button id="importer" aria-label="Открыть проект">
+      <button id="importer" title="DAT / JSON" aria-label="Открыть проект">
         <i data-s="folder"></i><span>Открыть</span>
       </button>
       <button id="exporter" class="ink" aria-label="Сохранить проект">
@@ -42,7 +42,7 @@
         hidden
         id="projectfile"
         type="file"
-        accept=".json,application/json"
+        accept=".dat,.DAT,.json,application/json"
       />
     </div>
     <div class="work">
@@ -71,6 +71,7 @@
             <i data-s="redo"></i>
           </button>
         </div>
+        <div id="datbar" hidden><span id="datstatus"></span><button id="extras" hidden></button><button id="compareDat">Сравнить</button><button id="exportDat">Экспорт DAT</button><button id="endDiff" hidden aria-label="Закрыть">×</button><input type="file" id="datOther" hidden accept=".json,.dat,.DAT"></div>
         <div class="stage">
           <div class="assembly">
             <div class="layerbar">
@@ -144,7 +145,7 @@
           </button>
         </div>
         <div class="field">
-          <div class="lab">Действие</div>
+          <div id="datcodes" hidden></div><div class="lab">Действие</div>
           <div class="toggle" id="actions">
             <button data-act="combo">Сочетание</button
             ><button data-act="text">Текст</button
@@ -188,7 +189,7 @@
         </details><div class="statusline">
           <i data-s="file"></i>
           <div>
-            <strong id="state">Пример раскладки</strong>
+            <div id="datnotice" hidden>JSON включает исходный DAT и его настройки.</div><strong id="state">Пример раскладки</strong>
             <div>PKB-60 · Без записи на устройство</div>
           </div>
         </div>
@@ -336,5 +337,6 @@
   <script src="de.js"></script>
   <script src="zh.js"></script>
   <script src="device.js"></script>
+<script src="dat.js"></script>
 <script src="editor.js"></script>
 </html>

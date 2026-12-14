@@ -10,6 +10,7 @@ fn main() {
         ("de.js", "script"),
         ("zh.js", "script"),
         ("device.js", "script"),
+        ("dat.js", "script"),
         ("editor.js", "script"),
     ] {
         let marker = if tag == "style" {

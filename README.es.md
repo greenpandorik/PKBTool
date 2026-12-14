@@ -24,6 +24,8 @@ Elige una capa y una tecla. Graba un atajo o créalo en pantalla. Revisa los cam
 
 Cambia el idioma en la barra superior. Se conservan las etiquetas y macros del proyecto.
 
+Abre un **DAT HomeCare V0.4** en Estudio. Edita y exporta una copia o compara el original con otro DAT o una captura. [Límites](docs/pkb-60.md#dat-files).
+
 ## Dispositivos compatibles
 
 | Teclas | Capas | USB ID |

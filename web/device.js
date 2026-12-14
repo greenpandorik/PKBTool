@@ -710,7 +710,21 @@ $("read").onclick = async () => {
     const data = demo
       ? (await sleep(2350), example())
       : await api("read/" + path.split("/").pop());
-    load(data, path, true);
+    if (demo) load(data, path, true);
+    else {
+      load(data.snapshot, path, !data.backup);
+      if (data.backup) {
+        const folder = navigator.userAgent.includes("Windows")
+          ? "%LOCALAPPDATA%/PKBTool/backups/"
+          : "~/.local/share/pkbtool/backups/";
+        status(tr("Резервная копия") + " · " + folder + data.backup);
+      } else
+        notice(
+          tr(
+            "Нет резервной копии. Проверьте полноту данных и сохраните JSON вручную.",
+          ),
+        );
+    }
   } catch (e) {
     fail(e);
   } finally {

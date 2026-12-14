@@ -440,6 +440,7 @@
     render();
   }
   function paint() {
+    updateDat();
     const items = p.layers[bank];
     $("used").textContent =
       tr("Назначено ") + items.filter((k) => act(k)).length + tr(" из 60");
@@ -447,12 +448,22 @@
       const b = $("board").children[i],
         v = act(k),
         s = legend ? v : k.name || v;
+      const face =
+        p.dat &&
+        k.type === "macro" &&
+        JSON.stringify(k.steps) === '[["Digit0"],["Digit0"]]'
+          ? "00"
+          : p.dat && s === "Backspace"
+            ? "Bksp"
+            : s;
       b.className =
         "key" +
         (i === pos ? " sel" : "") +
         (s.length <= 2 ? " short" : s.length > 6 ? " long" : "");
+      const delta = comparison?.marks.get(bank + 1 + ":" + i);
+      b.classList.toggle("datdiff", !!delta);
       b.dataset.tone = k.color;
-      b.firstChild.textContent = s || addr(i);
+      b.firstChild.textContent = face || (p.dat ? "—" : addr(i));
       b.lastChild.textContent =
         !legend && k.name.length > 1 && v.length < 13 && k.type === "combo"
           ? v
@@ -464,6 +475,14 @@
         (k.name || tr("Без названия")) +
         " · " +
         (v || tr("Нет назначения"));
+      if (p.dat) {
+        b.lastChild.textContent = "ID " + Dat.ids[i];
+        b.title +=
+          datId(i) +
+          (delta
+            ? " · " + datName(delta.expected) + " → " + datName(delta.actual)
+            : "");
+      }
       b.setAttribute("aria-label", b.title);
       b.setAttribute("aria-pressed", i === pos);
       b.tabIndex = i === pos ? 0 : -1;
@@ -555,7 +574,8 @@
     $("pname").textContent = p.title;
     $("rotor").style.transform = "rotate(" + (bank * 36 - 30) + "deg)";
     [...$("banks").children].forEach((b, i) => mark(b, i === bank));
-    $("address").textContent = (k.name || tr("Клавиша")) + " · " + addr(pos);
+    $("address").textContent =
+      (k.name || tr("Клавиша")) + " · " + addr(pos) + datId(pos);
     $("caption").value = k.name;
     $("phrase").value = k.text;
     $("pastekey").disabled = !clip;
@@ -569,6 +589,8 @@
       $(a + "area").hidden = a !== k.type;
     }
     keycaps($("comboout"), k.combo, tr("Нет назначения"));
+    if (p.dat) $("datcodes").textContent = "DAT · " + datName(Dat.encodeKey(k));
+    $("datcodes").hidden = !p.dat;
     const duplicates = p.layers[bank].flatMap((a, i) =>
       i !== pos &&
       k.combo.length &&
@@ -615,7 +637,7 @@
       start = false;
       cur()[key] = e.target.value;
       $("address").textContent =
-        (cur().name || tr("Клавиша")) + " · " + addr(pos);
+        (cur().name || tr("Клавиша")) + " · " + addr(pos) + datId(pos);
       paint();
     };
   }
@@ -702,15 +724,10 @@
         () => previewTemplate(i),
       ),
     );
-    option(
-      tr("Из файла…"),
-      tr("Проект PKBTool в формате JSON"),
-      "folder",
-      () => {
-        close();
-        $("importer").click();
-      },
-    );
+    option(tr("Из файла…"), "PKBTool JSON / DAT V0.4", "folder", () => {
+      close();
+      $("importer").click();
+    });
   });
   on("bankcopy", () => {
     pop(tr("Копировать слой ") + (bank + 1));
@@ -894,6 +911,298 @@
     },
     true,
   );
+  let comparison = null;
+  const filename = () => p.title.replace(/[^\p{L}\p{N} _-]/gu, "_");
+  const datId = (i) => (p.dat ? " · ID " + Dat.ids[i] : "");
+  const datName = (v) =>
+    v === null ? tr("Нет данных") : v.length ? v.join(" ") : "—";
+  function datDescription(v) {
+    const decoded = Dat.decodeKey(v);
+    if (!v.length || Dat.raw(decoded.combo?.[0])) return datName(v);
+    return (
+      (decoded.steps || [decoded.combo])
+        .map((c) => c.map(pretty).join("+"))
+        .join(" → ") +
+      " [" +
+      datName(v) +
+      "]"
+    );
+  }
+  function saveDAT(text, suffix) {
+    const link = E("a");
+    link.href = URL.createObjectURL(
+      new Blob([text], { type: "application/octet-stream" }),
+    );
+    link.download = filename() + suffix + ".dat";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 20000);
+  }
+  function datError(err) {
+    pop(tr("Ошибка.") + " DAT");
+    body.append(
+      E(
+        "p",
+        "",
+        err instanceof SyntaxError
+          ? tr("Выберите файл JSON проекта.")
+          : err.message,
+      ),
+    );
+  }
+  on("exportDat", () => {
+    pop(tr("Экспорт DAT"));
+    body.append(
+      E(
+        "p",
+        "",
+        tr(
+          "Сохраняются коды и исходные настройки. Подписи и цвета доступны только в JSON.",
+        ),
+      ),
+    );
+    option(tr("Копия оригинала"), p.title + ".dat", "copy", () =>
+      saveDAT(p.dat, "-original"),
+    );
+    try {
+      const text = Dat.exportFile(p);
+      const a = Dat.parse(p.dat).rows,
+        b = Dat.parse(text).rows;
+      const list = E("div", "changes");
+      for (const [k, row] of a) {
+        const v = b.get(k).codes;
+        if (String(row.codes) !== String(v))
+          list.append(
+            E(
+              "p",
+              "",
+              tr("Слой") +
+                " " +
+                row.l +
+                " · ID " +
+                row.id +
+                "   " +
+                datName(row.codes) +
+                " → " +
+                datName(v),
+            ),
+          );
+      }
+      body.append(
+        E("p", "", tr("Изменений во всех слоях — ") + list.childElementCount),
+        list,
+      );
+      buttons(tr("Экспорт DAT"), () => {
+        saveDAT(text, "-edited");
+        close();
+      });
+    } catch (err) {
+      body.append(E("p", "", err.message));
+    }
+  });
+  function compareTo(other, label, mode = "zero") {
+    try {
+      const result = Dat.compare(Dat.parse(p.dat), other, mode);
+      const changed = result.diffs.filter((d) => d.actual !== null);
+      comparison = {
+        ref: p.dat,
+        other,
+        label,
+        mode,
+        changed,
+        marks: new Map(changed.map((d) => [d.l + ":" + d.pos, d])),
+      };
+      paint();
+      pop(tr("Сравнение") + " · " + changed.length);
+      body.append(E("p", "", tr("Оригинал DAT") + " → " + label));
+      if (!other.rows) {
+        body.append(
+          E(
+            "p",
+            "",
+            tr(
+              "Проверка гипотезы: байты F0 — коды DAT. Нумерация и кодировка не подтверждены.",
+            ),
+          ),
+        );
+        const map = E("select");
+        map.id = "idmap";
+        map.setAttribute("aria-label", "ID");
+        for (const [id, title] of [
+          ["zero", "DAT ID = F0 ID + 1"],
+          ["one", "DAT ID = F0 ID"],
+          ["packed", "F0 0–59 → A1–E12"],
+        ])
+          map.add(new Option(title, id));
+        map.value = mode;
+        map.onchange = () => compareTo(other, label, map.value);
+        body.append(map);
+      }
+      const extra = other.rows ? 0 : other.keys.length - result.checked;
+      body.append(
+        E(
+          "p",
+          "",
+          tr("Проверено") +
+            ": " +
+            result.checked +
+            " / 504 · " +
+            tr("Нет данных") +
+            ": " +
+            result.missing +
+            (extra ? " · F0 +" + extra : ""),
+        ),
+      );
+      const list = E("div", "changes datlist");
+      for (const d of changed) {
+        const row = btn("", () => {
+          close();
+          bank = d.l - 1;
+          select(d.pos);
+          $("board").children[pos].focus();
+        });
+        row.disabled = d.pos < 0;
+        row.append(
+          E(
+            "strong",
+            "",
+            tr("Слой") +
+              " " +
+              d.l +
+              " · " +
+              (d.pos < 0 ? "" : addr(d.pos) + " · ") +
+              "ID " +
+              d.id +
+              (other.rows ? "" : " / F0 " + d.hw),
+          ),
+          E(
+            "span",
+            "",
+            datDescription(d.expected) + " → " + datDescription(d.actual),
+          ),
+        );
+        list.append(row);
+      }
+      body.append(list);
+      if (!changed.length)
+        body.append(
+          E(
+            "p",
+            "",
+            result.checked
+              ? tr("Доступные записи совпадают")
+              : tr("Нет данных"),
+          ),
+        );
+      buttons(tr("Готово"), close);
+    } catch (err) {
+      datError(err);
+    }
+  }
+  on("compareDat", () => {
+    pop(tr("Сравнение"));
+    body.append(
+      E(
+        "p",
+        "",
+        tr("Эталон — исходный DAT без правок. Сравниваются только назначения."),
+      ),
+    );
+    if (comparison)
+      option(
+        tr("Сравнение") + " · " + comparison.changed.length,
+        comparison.label,
+        "eye",
+        () => compareTo(comparison.other, comparison.label, comparison.mode),
+      );
+    if (snap && !snap.demo)
+      option(tr("Текущий снимок"), source, "keys", () =>
+        compareTo(snap, source),
+      );
+    option(tr("Из файла…"), "*.pkb.json / *.dat", "folder", () =>
+      $("datOther").click(),
+    );
+  });
+  $("datOther").onchange = async (e) => {
+    const file = e.target.files[0];
+    e.target.value = "";
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw Error(tr("Файл больше 1 МБ."));
+      if (/\.dat$/i.test(file.name))
+        return compareTo(Dat.parse(await file.text()), file.name);
+      const d = JSON.parse(await file.text());
+      if (
+        d.demo ||
+        d.format !== "pkbtool/1" ||
+        d.usb !== "0483:5017" ||
+        d.opcode_offset !== 1 ||
+        d.end_f6 !== true
+      )
+        throw Error(tr("Нужен снимок PKBTool 0.3."));
+      compareTo(decode(d.reports_hex, false), file.name);
+    } catch (err) {
+      datError(err);
+    }
+  };
+  on("endDiff", () => {
+    comparison = null;
+    paint();
+  });
+  let lastSource = null,
+    hiddenKeys = [];
+  function extraCount(src) {
+    if (src !== lastSource) {
+      lastSource = src;
+      hiddenKeys = [...Dat.parse(src).rows.values()].filter(
+        (r) => r.codes.length && !Dat.ids.includes(r.id),
+      );
+    }
+    return hiddenKeys.length;
+  }
+  on("extras", () => {
+    pop(tr("Вне схемы"));
+    for (const r of hiddenKeys)
+      body.append(
+        E(
+          "p",
+          "",
+          tr("Слой") +
+            " " +
+            r.l +
+            " · ID " +
+            r.id +
+            " · " +
+            datDescription(r.codes),
+        ),
+      );
+  });
+  function updateDat() {
+    if (comparison && comparison.ref !== p.dat) comparison = null;
+    $("datbar").hidden = !p.dat;
+    $("endDiff").hidden = !comparison;
+    $("extras").hidden = !p.dat || !extraCount(p.dat);
+    $("extras").textContent = tr("Вне схемы") + " · " + hiddenKeys.length;
+    $("datnotice").hidden = !p.dat;
+    if (!p.dat) {
+      for (const b of $("banks").children) b.classList.remove("hasdiff");
+      return;
+    }
+
+    $("datstatus").textContent = comparison
+      ? tr("Сравнение") +
+        " · " +
+        comparison.changed.length +
+        " · " +
+        comparison.label
+      : tr("DAT · Позиции предварительные");
+    [...$("banks").children].forEach((b, i) =>
+      b.classList.toggle(
+        "hasdiff",
+        !!comparison?.changed.some((d) => d.l === i + 1),
+      ),
+    );
+  }
+
   on("exporter", () => {
     const blob = new Blob([JSON.stringify(p, null, 2)], {
         type: "application/json",
@@ -948,13 +1257,17 @@
             ["combo", "macro", "text"].includes(k.type) &&
             valid(k.text, 160) &&
             Array.isArray(k.combo) &&
-            (!k.combo.length || combo(k.combo)) &&
+            (!k.combo.length ||
+              combo(k.combo) ||
+              (k.combo.length === 1 &&
+                (mods.includes(k.combo[0]) || Dat.raw(k.combo[0])))) &&
             Array.isArray(k.steps) &&
             k.steps.length <= 32 &&
             k.steps.every((v) => v === 500 || combo(v)),
         );
       }
     }
+    if (d.dat !== undefined) Dat.parse(d.dat);
     return d;
   }
   on("importer", () => $("projectfile").click());
@@ -965,8 +1278,14 @@
     try {
       if (file.size > 4000000)
         throw Error(tr("Допустимый размер проекта — 4 МБ."));
-      let next = validate(JSON.parse(await file.text()));
+      const text = await file.text();
+      let next = validate(
+        /\.dat$/i.test(file.name)
+          ? Dat.project(text, file.name.slice(0, -4))
+          : JSON.parse(text),
+      );
       const use = () => {
+        comparison = null;
         history();
         p = next;
         baseline = JSON.stringify(p);

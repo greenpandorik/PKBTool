@@ -1,3 +1,4 @@
+mod backup;
 mod gui;
 #[cfg(target_os = "linux")]
 mod hid;
@@ -130,7 +131,14 @@ fn run() -> Res<()> {
                 }
             })?;
             drop(port);
+            let backup = backup::capture(&d);
+            if let Ok(path) = &backup {
+                println!("Backup: {}", path.display());
+            }
             save(dest, d.json().as_bytes())?;
+            if matches!(d.shape(), "60x6" | "84x6") {
+                backup.map_err(|e| format!("Backup failed: {e}"))?;
+            }
             println!(
                 "{name} · F6 получен · записей: {} · {}",
                 d.count(),

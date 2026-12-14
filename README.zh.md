@@ -24,6 +24,8 @@ sudo apt install ./pkbtool-amd64.deb
 
 在顶部菜单中切换语言，项目标签和宏将保持不变。
 
+在工作室中打开 **HomeCare V0.4 DAT** 文件，编辑并导出副本，或将原件与另一个 DAT 或设备快照比较。[限制说明](docs/pkb-60.md#dat-files)。
+
 ## 设备支持
 
 | 按键 | 图层 | USB ID |

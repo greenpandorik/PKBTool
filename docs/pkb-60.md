@@ -41,6 +41,14 @@ The expected USB IDs are VID `0483` and PID `5017`. The ID alone does not establ
 | `*.pkb.json` | Device responses and settings for the snapshot viewer |
 | `*.csv` | Table export for analysis |
 
-Snapshot IDs have not yet been mapped to physical key positions. A snapshot cannot be restored or imported as a Studio layout. PKBTool does not read or flash firmware, write the keymap to the device or import vendor DAT files.
+## DAT files
+
+Open an ASCII HomeCare V0.4 DAT in Studio. The supported variant has 84 IDs per layer, six layers, three card records and a keyboard settings block. The 60 positions are inferred. Check the DAT ID before editing. Unknown codes remain numeric. Export DAT keeps unedited rows, settings and the original header, including its filename. Use the original-copy option before handing off an edited file. Text, pauses and unsupported key combinations block DAT export. Save a JSON project for colors and labels. Treat it as private because it embeds the original DAT.
+
+Compare uses the unedited DAT as the reference and checks key assignments only. Select another DAT, a saved snapshot or the current device read. Select a difference to locate its layer and key. Records outside the grid are listed separately. Missing records never count as matches.
+
+Snapshot comparison assumes F0 payload bytes are DAT codes. The default mapping adds one to the F0 ID. Alternative mappings use equal IDs or row-major positions 0–59. Neither the mapping nor the encoding has been verified on hardware. Do not treat this comparison as device validation.
+
+Complete USB reads are backed up automatically under `~/.local/share/pkbtool/backups/` on Linux or `%LOCALAPPDATA%/PKBTool/backups/` on Windows. Saved bytes are read back and verified. Backups remain local until manually removed. Incomplete captures do not qualify as backups. Restore and device writing are unavailable.
 
 [Request support for another keyboard](https://github.com/greenpandorik/PKBTool/issues/new?template=device.yml)

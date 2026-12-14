@@ -243,5 +243,20 @@ catalogs.es = {
   "Сначала сохраните раскладку в редакторе или подтвердите остановку программы.": "Guarda el diseño en el editor o confirma la salida.",
   "Выйти": "Salir",
   "PKBTool остановлен. Вкладку можно закрыть.": "PKBTool se ha detenido. Puedes cerrar la pestaña.",
-  "Язык": "Idioma"
+  "Язык": "Idioma",
+  "Экспорт DAT": "Exportar DAT",
+  "Сравнить": "Comparar",
+  "Резервная копия": "Copia de seguridad",
+  "Нет резервной копии. Проверьте полноту данных и сохраните JSON вручную.": "Sin copia. Comprueba los datos y guarda el JSON a mano.",
+  "Ожидается DAT V0.4 с 84 ID и 6 слоями.": "Se requiere DAT V0.4 con 84 ID y 6 capas.",
+  "Нет представления в DAT. Сохраните проект в JSON.": "Función incompatible con DAT. Guarda el proyecto en JSON.",
+  "Сохраняются коды и исходные настройки. Подписи и цвета доступны только в JSON.": "DAT conserva códigos y ajustes originales. Las etiquetas y los colores requieren JSON.",
+  "Копия оригинала": "Descargar original",
+  "Оригинал DAT": "DAT original",
+  "Проверка гипотезы: байты F0 — коды DAT. Нумерация и кодировка не подтверждены.": "Se supone que los bytes F0 son códigos DAT. Codificación e ID sin verificar.",
+  "Проверено": "Comparados",
+  "Эталон — исходный DAT без правок. Сравниваются только назначения.": "Se comparan solo las funciones con el DAT original, sin cambios.",
+  "DAT · Позиции предварительные": "DAT · Posiciones estimadas",
+  "Вне схемы": "Fuera del teclado",
+  "JSON включает исходный DAT и его настройки.": "JSON incluye el DAT original y sus ajustes."
 };

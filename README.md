@@ -24,6 +24,8 @@ Choose a layer and a key. Record a shortcut or build it on screen. Preview templ
 
 Use the language menu in the top bar. Project labels and macros stay unchanged.
 
+Open a **HomeCare V0.4 DAT** in Studio to edit key assignments. Export a new DAT or compare the original with another DAT or a device snapshot. [Format and limits](docs/pkb-60.md#dat-files).
+
 ## Device support
 
 | Keys | Layers | USB ID |

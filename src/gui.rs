@@ -55,7 +55,13 @@ fn api(path: &str, state: &State) -> Res<String> {
                 let dev = hid::choose(&hid::scan()?, Some(&hid::device_path(name)))?;
                 let mut port = hid::Hid::open(&dev)?;
                 crate::read_config(&dev, &mut port, |n| state.count.store(n, Ordering::Relaxed))
-                    .map(|d| d.json())
+                    .map(|d| {
+                        let name = crate::backup::capture(&d)
+                            .ok()
+                            .and_then(|path| path.file_name()?.to_str().map(str::to_owned))
+                            .unwrap_or_default();
+                        format!(r#"{{"backup":"{}","snapshot":{}}}"#, name, d.json())
+                    })
             })();
             state.busy.store(false, Ordering::Release);
             result
