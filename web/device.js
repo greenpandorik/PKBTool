@@ -289,8 +289,14 @@ function diff() {
       a.get(n),
       b.get(n),
     );
-  compare(tr("Клавиатура"), snap.keyboard_hex, second.keyboard_hex);
-  compare(tr("Считыватель"), snap.reader_hex, second.reader_hex);
+  for (const [label, field] of [
+    [tr("Клавиатура"), "keyboard_variants"],
+    [tr("Считыватель"), "reader_variants"],
+  ]) {
+    const x = snap[field], y = second[field];
+    for (let i = 0; i < Math.max(x.length, y.length); i++)
+      compare(label + " #" + (i + 1), x[i], y[i]);
+  }
   if (changes.length) {
     $("othername").textContent += tr(" · различий: ") + changes.length;
     grid(
@@ -345,8 +351,12 @@ function draw() {
         [tr("Записей"), String(snap.keys.length)],
         [tr("Пакетов"), String(snap.reports_hex.length)],
         [tr("Повторов"), String(snap.repeats)],
-        [tr("Клавиатура · F4"), spaced(snap.keyboard_hex) || tr("Нет ответа")],
-        [tr("Считыватель · F9"), spaced(snap.reader_hex) || tr("Нет ответа")],
+        ...[
+          [tr("Клавиатура · F4"), snap.keyboard_variants],
+          [tr("Считыватель · F9"), snap.reader_variants],
+        ].flatMap(([label, values]) => values.length
+          ? values.map((v, i) => [label + " #" + (i + 1), spaced(v)])
+          : [[label, tr("Нет ответа")]]),
         [tr("Конец передачи · F6"), tr("Получен")],
       );
     grid([tr("Параметр"), tr("Значение")], data, "other");
@@ -474,9 +484,8 @@ function decode(reports, isDemo) {
   if (!Array.isArray(reports) || reports.length < 2 || reports.length > 1024)
     invalid();
   const all = new Map();
-  let reader = null,
-    keyboard = null,
-    repeats = 0;
+  const reader = [], keyboard = [];
+  let repeats = 0;
   reports.forEach((f, i) => {
     if (typeof f !== "string" || !/^[0-9A-F]{128}$/.test(f)) invalid();
     const b = f.match(/../g).map((s) => parseInt(s, 16)),
@@ -496,19 +505,17 @@ function decode(reports, isDemo) {
       }
       all.set(index, { id, layer, hex });
     } else if (op === 244 || op === 249) {
-      let v = f.slice(4, op === 244 ? 12 : 34),
-        old = op === 244 ? keyboard : reader;
-      if (old !== null) {
-        if (old !== v) invalid();
-        repeats++;
-      }
-      if (op === 244) keyboard = v;
-      else reader = v;
+      const v = f.slice(4, op === 244 ? 12 : 34);
+      const dest = op === 244 ? keyboard : reader;
+      if (dest.includes(v)) repeats++;
+      else dest.push(v);
     } else invalid();
   });
   if (!all.size) invalid();
-  let shape = !keyboard || !reader ? "missing-settings" : "unexpected-grid";
-  if (keyboard && reader)
+  let shape = keyboard.length > 1 || reader.length > 1
+    ? "multiple-settings"
+    : !keyboard.length || !reader.length ? "missing-settings" : "unexpected-grid";
+  if (shape === "unexpected-grid")
     for (const n of [60, 84])
       if (
         all.size === n * 6 &&
@@ -522,8 +529,10 @@ function decode(reports, isDemo) {
     opcode_offset: 1,
     shape,
     repeats,
-    keyboard_hex: keyboard,
-    reader_hex: reader,
+    keyboard_hex: keyboard.length === 1 ? keyboard[0] : null,
+    reader_hex: reader.length === 1 ? reader[0] : null,
+    keyboard_variants: keyboard,
+    reader_variants: reader,
     keys: [...all.values()].sort((a, b) => a.id - b.id || a.layer - b.layer),
     reports_hex: reports,
     ...(isDemo ? { demo: true } : {}),
@@ -564,12 +573,13 @@ function load(data, name, changed) {
   sourceName = name;
   source = (snap.demo ? tr("Пример · ") : "") + name;
   dirty = changed;
+  const counts = " · F4 ×" + snap.keyboard_variants.length + " · F9 ×" + snap.reader_variants.length;
   notice(
     ["60x6", "84x6"].includes(snap.shape)
       ? ""
       : tr(
           "Получен F6, но состав данных отличается от ожидаемого. Сохраните JSON для диагностики.",
-        ),
+        ) + counts,
   );
   rows = new Map();
   const ls = new Set();
@@ -718,7 +728,7 @@ $("read").onclick = async () => {
           ? "%LOCALAPPDATA%/PKBTool/backups/"
           : "~/.local/share/pkbtool/backups/";
         status(tr("Резервная копия") + " · " + folder + data.backup);
-      } else
+      } else if (snap.shape !== "multiple-settings")
         notice(
           tr(
             "Нет резервной копии. Проверьте полноту данных и сохраните JSON вручную.",

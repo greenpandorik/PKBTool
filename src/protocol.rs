@@ -30,8 +30,8 @@ pub struct Dump {
     frames: Vec<Frame>,
     offset: Option<usize>,
     keys: BTreeMap<(u8, u8), Vec<u8>>,
-    keyboard: Option<Vec<u8>>,
-    reader: Option<Vec<u8>>,
+    keyboard: Vec<Vec<u8>>,
+    reader: Vec<Vec<u8>>,
     repeats: usize,
 }
 impl Dump {
@@ -67,13 +67,13 @@ impl Dump {
                     (&mut self.reader, 15)
                 };
                 let value = b[1..=n].to_vec();
-                if let Some(ref old) = dest {
-                    if *old != value {
-                        return Err("Несовпадение повторных настроек".into());
-                    }
+                // Some devices send multiple F4/F9 records. Acknowledge each,
+                // preserve every frame, and never pick a winner on disagreement.
+                if dest.contains(&value) {
                     self.repeats += 1;
+                } else {
+                    dest.push(value);
                 }
-                *dest = Some(value);
             }
             0xf6 => {
                 if self.keys.is_empty() {
@@ -94,7 +94,10 @@ impl Dump {
         self.keys.len()
     }
     pub fn shape(&self) -> &str {
-        if self.keyboard.is_none() || self.reader.is_none() {
+        if self.keyboard.len() > 1 || self.reader.len() > 1 {
+            return "multiple-settings";
+        }
+        if self.keyboard.is_empty() || self.reader.is_empty() {
             return "missing-settings";
         }
         for n in [60u8, 84] {
@@ -106,13 +109,34 @@ impl Dump {
         }
         "unexpected-grid"
     }
-    pub fn json(&self) -> String {
-        let settings = |v: &Option<Vec<u8>>| {
-            v.as_ref()
-                .map(|x| format!("\"{}\"", hex(x)))
-                .unwrap_or_else(|| "null".into())
+    pub fn summary(&self) -> String {
+        let span = |values: Vec<u8>| match (values.iter().min(), values.iter().max()) {
+            (Some(a), Some(b)) => format!("{a}..{b}"),
+            _ => "-".to_string(),
         };
-        let mut out=format!("{{\n\"format\":\"pkbtool/1\",\"usb\":\"0483:5017\",\"end_f6\":true,\"opcode_offset\":{},\"shape\":\"{}\",\"repeats\":{},\n\"keyboard_hex\":{},\"reader_hex\":{},\n\"keys\":[\n",self.offset.unwrap(),self.shape(),self.repeats,settings(&self.keyboard),settings(&self.reader));
+        let ids = span(self.keys.keys().map(|k| k.0).collect());
+        let layers = span(self.keys.keys().map(|k| k.1).collect());
+        let count = |op| self.frames.iter().filter(|f| f[1] == op).count();
+        let start = self.frames.len().saturating_sub(12);
+        let tail = self.frames[start..]
+            .iter()
+            .map(|f| format!("{:02X}", f[1]))
+            .collect::<Vec<_>>()
+            .join(" ");
+        format!("F0={} unique={} ID={ids} layers={layers} F4={} distinct={} F9={} distinct={} tail#{}=[{tail}]",count(0xf0),self.count(),count(0xf4),self.keyboard.len(),count(0xf9),self.reader.len(),start+1)
+    }
+    pub fn json(&self) -> String {
+        let settings = |v: &[Vec<u8>]| match v {
+            [one] => format!(r#""{}""#, hex(one)),
+            _ => "null".to_string(),
+        };
+        let variants = |v: &[Vec<u8>]| {
+            v.iter()
+                .map(|b| format!(r#""{}""#, hex(b)))
+                .collect::<Vec<_>>()
+                .join(",")
+        };
+        let mut out=format!("{{\n\"format\":\"pkbtool/1\",\"usb\":\"0483:5017\",\"end_f6\":true,\"opcode_offset\":{},\"shape\":\"{}\",\"repeats\":{},\n\"keyboard_hex\":{},\"reader_hex\":{},\n\"keyboard_variants\":[{}],\"reader_variants\":[{}],\n\"keys\":[\n",self.offset.unwrap(),self.shape(),self.repeats,settings(&self.keyboard),settings(&self.reader),variants(&self.keyboard),variants(&self.reader));
         for (i, ((k, l), v)) in self.keys.iter().enumerate() {
             if i > 0 {
                 out.push_str(",\n")
@@ -136,21 +160,24 @@ pub fn capture(t: &mut impl Transport, mut progress: impl FnMut(usize)) -> Res<D
     t.send(Request::Read)?;
     for n in 0..1024 {
         if start.elapsed() > Duration::from_secs(60) {
-            return Err("Превышено время сеанса".into());
+            return Err(format!("Превышено время сеанса. {}", dump.summary()));
         }
         let f = t
             .receive()
-            .map_err(|e| format!("{e} Получено пакетов: {n}."))?;
-        let done = dump.push(f).map_err(|e| format!("Пакет {}. {e}", n + 1))?;
+            .map_err(|e| format!("{e} Получено пакетов: {n}. {}", dump.summary()))?;
+        let done = dump
+            .push(f)
+            .map_err(|e| format!("Пакет {}. {e} {}", n + 1, dump.summary()))?;
         if !done {
-            t.send(Request::Ack)?;
+            t.send(Request::Ack)
+                .map_err(|e| format!("ACK #{}: {e}. {}", n + 1, dump.summary()))?;
         }
         progress(n + 1);
         if done {
             return Ok(dump);
         }
     }
-    Err("Нет F6 после 1024 пакетов".into())
+    Err(format!("Нет F6 после 1024 пакетов. {}", dump.summary()))
 }
 
 #[cfg(test)]
@@ -223,6 +250,54 @@ mod tests {
         let mut d = Dump::default();
         d.push(f(&[0xf0, 1, 7, 1, 3])).unwrap();
         assert!(d.push(f(&[0xf0, 1, 7, 1, 2])).is_err())
+    }
+    #[test]
+    fn settings_at_507_are_preserved_but_never_certified() {
+        for op in [0xf4, 0xf9] {
+            let mut input = vec![];
+            for l in 1..=6 {
+                for k in 0..84 {
+                    input.push(f(&[0xf0, l, k, 1, 7]));
+                }
+            }
+            input.extend([
+                f(&[0xf4, 1]),
+                f(&[0xf9, 1]),
+                f(&[op, 2]),
+                f(&[op, 1]),
+                f(&[0xf6]),
+            ]);
+            input.reverse();
+            let mut t = Fake(input, vec![]);
+            let d = capture(&mut t, |_| {}).unwrap();
+            assert_eq!(d.count(), 504);
+            assert_eq!(d.frames.len(), 509);
+            assert_eq!(d.repeats, 1);
+            assert_eq!(d.shape(), "multiple-settings");
+            assert!(crate::backup::capture(&d).is_err());
+            assert_eq!(t.1.len(), 509);
+            assert!(t.1[1..].iter().all(|r| *r == Request::Ack));
+            let (field, values) = if op == 0xf4 {
+                ("keyboard_hex", &d.keyboard)
+            } else {
+                ("reader_hex", &d.reader)
+            };
+            assert_eq!(values.len(), 2);
+            assert!(d.json().contains(&format!(r#""{field}":null"#)));
+            assert!(d.summary().contains("tail#498="));
+        }
+    }
+    #[test]
+    fn identical_settings_retain_single_value() {
+        let mut d = Dump::default();
+        for r in [f(&[0xf4, 1]), f(&[0xf4, 1]), f(&[0xf9, 2]), f(&[0xf6])] {
+            if r[1] == 0xf6 {
+                d.push(f(&[0xf0, 1, 0, 0])).unwrap();
+            }
+            d.push(r).unwrap();
+        }
+        assert_eq!(d.repeats, 1);
+        assert!(d.json().contains(r#""keyboard_hex":"01000000""#));
     }
     #[test]
     fn full() {

@@ -131,6 +131,7 @@ fn run() -> Res<()> {
                 }
             })?;
             drop(port);
+            println!("{}", d.summary());
             let backup = backup::capture(&d);
             if let Ok(path) = &backup {
                 println!("Backup: {}", path.display());
@@ -145,7 +146,11 @@ fn run() -> Res<()> {
                 d.shape()
             );
             if !matches!(d.shape(), "60x6" | "84x6") {
-                return Err("Снимок сохранён для диагностики, полнота не подтверждена.".into());
+                return Err(if d.shape() == "multiple-settings" {
+                    "Получены разные блоки F4 или F9. Все ответы сохранены для диагностики. Резервная копия не подтверждена.".into()
+                } else {
+                    "Снимок сохранён для диагностики, полнота не подтверждена.".into()
+                });
             }
         }
         _ => return Err("Проверьте параметры: pkbtool --help".into()),

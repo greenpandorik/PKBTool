@@ -34,6 +34,18 @@ with sync_playwright() as pw:
         page.click("#undo")
         page.reload()
         assert page.locator("#language").input_value()=="de"
+        page.click("#todevice")
+        page.evaluate("""() => {
+            const frames = example().reports_hex.slice();
+            frames.splice(-1, 0, "00F4FFFFFFFF".padEnd(128, "0"),
+                          "00F400000001".padEnd(128, "0"));
+            const d = decode(frames, false);
+            if (d.shape !== "multiple-settings" || d.keyboard_hex !== null)
+                throw Error("Ambiguous F4 accepted as a backup");
+            load(d, "diagnostic.json", false);
+        }""")
+        page.click('[data-tab="settings"]')
+        assert "F4 #2" in page.locator("#view").inner_text()
         assert not errors,errors
         print(width, "OK")
         page.close()

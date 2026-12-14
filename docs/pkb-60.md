@@ -51,4 +51,6 @@ Snapshot comparison assumes F0 payload bytes are DAT codes. The default mapping 
 
 Complete USB reads are backed up automatically under `~/.local/share/pkbtool/backups/` on Linux or `%LOCALAPPDATA%/PKBTool/backups/` on Windows. Saved bytes are read back and verified. Backups remain local until manually removed. Incomplete captures do not qualify as backups. Restore and device writing are unavailable.
 
+Different F4 or F9 replies produce a diagnostic `multiple-settings` snapshot after F6. The arrays `keyboard_variants` and `reader_variants` retain distinct values in first-seen order. A corresponding scalar field is null unless exactly one value exists. The original reports retain all repetitions. Conflicting F0 assignments still abort the session.
+
 [Request support for another keyboard](https://github.com/greenpandorik/PKBTool/issues/new?template=device.yml)
